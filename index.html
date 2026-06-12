@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Challenge 2026 - TOTVS InsightMeet v2</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm;
+            @bottom-right {
+                content: "Página " counter(page) " de " counter(pages);
+                font-family: 'Arial', sans-serif;
+                font-size: 9pt;
+                color: #718096;
+            }
+            @bottom-left {
+                content: "FIAP - Engenharia de Software - Challenge 2026 (v2)";
+                font-family: 'Arial', sans-serif;
+                font-size: 9pt;
+                color: #718096;
+            }
+        }
+        
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #2d3748;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Capa */
+        .cover-page {
+            height: 250mm;
+            display: block;
+            position: relative;
+            text-align: center;
+            padding-top: 30mm;
+        }
+
+        .institution-logo {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #0f4c81;
+            letter-spacing: 2px;
+            margin-bottom: 5mm;
+        }
+
+        .institution-name {
+            font-size: 12pt;
+            text-transform: uppercase;
+            color: #4a5568;
+            margin-bottom: 40mm;
+            font-weight: bold;
+        }
+
+        .project-title {
+            font-size: 26pt;
+            font-weight: bold;
+            color: #0f4c81;
+            margin-bottom: 5mm;
+            margin-top: 20mm;
+        }
+
+        .project-subtitle {
+            font-size: 14pt;
+            color: #718096;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 50mm;
+        }
+
+        .team-section {
+            margin-top: 40mm;
+            text-align: left;
+            padding-left: 20mm;
+            border-left: 4px solid #0f4c81;
+        }
+
+        .team-title {
+            font-weight: bold;
+            font-size: 11pt;
+            color: #4a5568;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .team-member {
+            font-size: 12pt;
+            margin: 4px 0;
+            color: #2d3748;
+        }
+
+        .location-date {
+            position: absolute;
+            bottom: 10mm;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 11pt;
+            color: #718096;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        /* Corpo */
+        h1 {
+            font-size: 18pt;
+            color: #0f4c81;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            page-break-after: avoid;
+        }
+
+        h2 {
+            font-size: 14pt;
+            color: #1a365d;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 12pt;
+            color: #2c5282;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        blockquote {
+            margin: 20px 0;
+            padding: 15px 20px;
+            background-color: #f7fafc;
+            border-left: 4px solid #0f4c81;
+            font-style: italic;
+            color: #4a5568;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 10.5pt;
+        }
+
+        th {
+            background-color: #0f4c81;
+            color: white;
+            font-weight: bold;
+            text-align: left;
+            padding: 10px 12px;
+            border: 1px solid #0f4c81;
+        }
+
+        td {
+            padding: 10px 12px;
+            border: 1px solid #e2e8f0;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f7fafc;
+        }
+
+        ul, ol {
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 6px;
+        }
+
+        .pre-block {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #1a202c;
+            color: #edf2f7;
+            padding: 20px;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            font-size: 9.5pt;
+            margin: 20px 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cover-page">
+        <div class="institution-logo">FIAP</div>
+        <div class="institution-name">Faculdade de Informática e Administração Paulista<br>Curso de Engenharia de Software</div>
+        
+        <div class="project-title">TOTVS InsightMeet</div>
+        <div class="project-subtitle">Solução de Inteligência Conversacional para Vendas e Retenção<br>Fase de Entregas - Sprints 1 & 2</div>
+        
+        <div class="team-section">
+            <div class="team-title">Integrantes do Grupo:</div>
+            <div class="team-member"><strong>Victor Henry Melchior Camara</strong> – RM: 564222</div>
+            <div class="team-member"><strong>Erick Gabriel Ferreira Dos Santos</strong> – RM: 565144</div>
+        </div>
+        
+        <div class="location-date">
+            São Paulo<br>2026
+        </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <h1>I. Visão do Produto & Quadro É-Não É, Faz-Não Faz</h1>
+    <blockquote>
+        <strong>Para</strong> Diretores Comerciais, Gerentes de Vendas e analistas de Customer Success da TOTVS,<br>
+        <strong>Que</strong> sofrem com a perda de informações estratégicas e oportunidades ocultas em horas de gravações brutas de reuniões com clientes,<br>
+        <strong>O</strong> <em>TOTVS InsightMeet</em><br>
+        <strong>É uma</strong> plataforma de Inteligência Conversacional baseada em Processamento de Linguagem Natural (NLP)<br>
+        <strong>Que</strong> ingere, limpa e analisa textos de reuniões comerciais de forma automatizada para extrair sinais de compra, riscos de churn e mapeamento do ecossistema.<br>
+        <strong>Diferente do</strong> monitoramento de reuniões puramente voltado à produtividade ou atas de equipe,<br>
+        <strong>Nosso produto</strong> foca 100% em inteligência de receita, gerando alertas acionáveis diretamente conectados ao portfólio de soluções TOTVS (Protheus, RM, Fluig, etc.).
+    </blockquote>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 50%;">É</th>
+                <th style="width: 50%;">Não É</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>• Uma solução de Inteligência Conversacional focada em cenários B2B corporativos.<br>
+                    • Um motor analítico de NLP que transforma texto bruto de transcrições em insights estruturados de negócios.<br>
+                    • Um gerador de alertas críticos automáticos direcionados a riscos comerciais (churn) e receitas (upsell).</td>
+                <td>• Uma ferramenta de videoconferência própria (como Microsoft Teams, Zoom ou Google Meet).<br>
+                    • Um mero repositório genérico de gravações de áudio ou vídeo.<br>
+                    • Um sistema interno de gestão de tarefas operacionais de equipes técnicas.</td>
+            </tr>
+            <tr>
+                <th>Faz</th>
+                <th>Não Faz</th>
+            </tr>
+            <tr>
+                <td>• Ingestão estruturada e limpeza profunda de arquivos textuais brutos e ruidosos.<br>
+                    • Identificação preditiva de gatilhos ocultos de compra e ameaças mapeadas de concorrentes.<br>
+                    • Mapeamento completo de quais produtos da suite TOTVS foram explicitados nas discussões.<br>
+                    • Disparo de notificações em tempo real e consolidação de fichas analíticas de inteligência.</td>
+                <td>• Captura de áudio ou gravações de chamadas sem permissões explícitas dos envolvidos.<br>
+                    • Tomada de decisão automatizada ou alterações contratuais sem intervenção e validação de um gestor comercial.<br>
+                    • Alterações diretas no core dos módulos ERP legados do cliente sem auditoria.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h1>II. Apresentação Descritiva da Ideia</h1>
+    <p>O volume de interações diárias entre equipes comerciais da TOTVS e potenciais clientes gera diariamente uma quantidade massiva de dados não estruturados de alta relevância (textos brutos oriundos das transcrições automáticas de chamadas). Tentar compilar, categorizar e analisar manualmente esse mar de dados resulta em um gritante gargalo operacional, gerando perda sistemática de receita, falta de follow-up ágil e falha no diagnóstico de insatisfações.</p>
+    <p>O <strong>TOTVS InsightMeet</strong> resolve esse gap corporativo transformando o ruído das conversas em inteligência puramente acionável. A escolha arquitetural e técnica da solução pauta-se na união simbiótica entre duas disciplinas essenciais do segundo ano de Engenharia de Software:</p>
+    <ul>
+        <li><strong>Data Science & NLP:</strong> Utilização da metodologia clássica de ciência de dados para limpeza e tokenização de textos, aliada ao algoritmo de vetorização matemática <strong>TF-IDF</strong> para identificação e ponderação das palavras-chave mais urgentes no diálogo.</li>
+        <li><strong>Arquitetura Java Corporativa:</strong> Estruturação das regras sólidas de negócio com base nos preceitos do <strong>DDD (Domain Driven Design)</strong>, garantindo modularidade, separação rigorosa de conceitos e manutenibilidade do código-fonte.</li>
+        <li><strong>Persistência de Dados Relacional:</strong> Armazenamento estruturado de todas as ocorrências de insights, mapeamento de concorrentes e logs de auditoria em banco de dados <strong>Oracle SQL</strong>, pronto para subsidiar relatórios de alta gerência.</li>
+    </ul>
+
+    <h1>III. Persona e Mapa de Empatia</h1>
+    <p><strong>Persona Principal: Lucas (Vendedor Key Account TOTVS)</strong></p>
+    <p>29 anos, graduado em Administração de Empresas, atua no setor comercial corporativo da TOTVS há 3 anos. É responsável pelo cumprimento de metas trimestrais agressivas e pelo gerenciamento de contas complexas (grandes empresas de manufatura e serviços).</p>
+
+    <div class="pre-block">
+
+                                     MAPA DE EMPATIA                                     
+
+ O QUE ELE VÊ?                                                                           
+ * Clientes reclamando da ineficiência de processos internos em planilhas.               
+ * Concorrência (ex: Senior) abordando agressivamente seus clientes de base.             
+ * Dashboards corporativos indicando metas mensais e trimestrais cada vez maiores.       
+
+ O QUE ELE OUVE?                                                                         
+ * O Diretor Comercial cobrando previsibilidade de funil e fechamentos rápidos.         
+ * Clientes pedindo descontos ou reclamando que ferramentas atuais dão trabalho manual.  
+ * Colegas de equipe comentando que faltam braços e tempo para analisar tudo.            
+
+ O QUE ELE PENSA E SENTE?                                                                
+ * "Preciso vender mais módulos complementares, mas acabo perdendo o timing perfeito."    
+ * Ansiedade por não saber se o cliente está negociando secretamente com concorrentes.   
+ * Frustração por gastar horas revisando anotações vagas de reuniões passadas.           
+
+ O QUE ELE FALA E FAZ?                                                                   
+ * Conversa diretamente com gerentes operacionais e tomadores de decisão financeira.     
+ * Tenta rascunhar os pontos mais críticos da chamada no meio da reunião, se perdendo.  
+ * Defende enfaticamente os diferenciais técnicos das soluções integradas da TOTVS.      
+</div>
+
+    <div class="page-break"></div>
+
+    <h1>IV. Diagrama de Casos de Uso da Solução</h1>
+    <p>Abaixo encontra-se a modelagem visual do fluxo lógico do sistema para replicação no Draw.io, evidenciando as dependências de inclusão e extensões condicionais:</p>
+
+    <div class="pre-block">
+   
+                               SISTEMA TOTVS INSIGHTMEET                               
+                                                                                       
+     ( Sistema IA )                                                                    
+           |                                                                           
+           v                                                                           
+      [ UC01: Ingerir Transcrição ]                                                    
+                   |                                                                   
+                   +-----(includes)----> [ UC02: Identificar Gatilhos Compra ] ----+   
+                   |                                                               |   
+                   +-----(includes)----> [ UC03: Sinalizar Risco de Churn ] -------+     ( Analista CS )
+                   |                                                               |          |
+                   +-----(includes)----> [ UC04: Mapear Ecossistema TOTVS ] -------+          |
+                                                                                   |          |
+                                                                                   v          v
+      ( Vendedor ) ------> [ UC07: Consultar Dashboard ] <---(extends)--- [ UC05: Gerar Ficha ]
+                                       ^                                           ^          |
+                                       |                                           |          |
+                                   (extends)                                   (extends)      |
+                                       |                                           |          |
+                           [ UC08: Buscar Padrão ]                      [ UC06: Alertar ]     |
+                                                                                   |          |
+                                                                                   v          v
+                                                                          ( Gerente Comercial )
+   </div>
+
+    <h3>Especificação das Relações do Diagrama</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 25%;">Caso de Uso Originador</th>
+                <th style="width: 15%;">Tipo Relação</th>
+                <th style="width: 25%;">Caso de Uso Destino</th>
+                <th style="width: 35%;">Regra de Disparo / Condição</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>UC01</strong> (Ingerir)</td>
+                <td><code>«include»</code></td>
+                <td><strong>UC02, UC03, UC04</strong></td>
+                <td>Obrigatório. Toda nova chamada limpa dispara automaticamente a análise dos três motores analíticos de NLP.</td>
+            </tr>
+            <tr>
+                <td><strong>UC02, UC03, UC04</strong></td>
+                <td><code>«include»</code></td>
+                <td><strong>UC05</strong> (Ficha)</td>
+                <td>Obrigatório. O relatório consolidado só pode ser instanciado após o término das três varreduras matemáticas.</td>
+            </tr>
+            <tr>
+                <td><strong>UC06</strong> (Alertar)</td>
+                <td><code>«extend»</code></td>
+                <td><strong>UC05</strong> (Ficha)</td>
+                <td>Opcional. Disparado apenas se <code>Oportunidade &gt; R$ 50.000</code> ou se <code>Risco_Churn == Alto</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>UC08</strong> (Buscar)</td>
+                <td><code>«extend»</code></td>
+                <td><strong>UC07</strong> (Dashboard)</td>
+                <td>Opcional. Acionado apenas quando o usuário comercial decide realizar auditoria fina por termo textual no histórico.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <h1>V. Backlog Priorizado (MVP)</h1>
+    <h3>Épico 1: Core de Processamento de Dados (Data Science)</h3>
+    <ul>
+        <li><strong>US01:</strong> Como Sistema (IA), quero realizar a ingestão e a limpeza automática das transcrições textuais brutas (removendo pontuações ruidosas, convertendo caracteres para caixa baixa e eliminando stopwords estruturais da língua), para que a base de dados textuais esteja perfeitamente padronizada para os modelos.
+            <br><em>Critérios de Aceite:</em> A string final limpa não deve conter tags HTML ou ruídos de caracteres especiais. O método deve fragmentar o texto em coleções de tokens manipuláveis.
+        </li>
+        <li><strong>US02:</strong> Como Sistema (IA), quero aplicar o pipeline matemático de vetorização TF-IDF nas strings previamente tratadas, para calcular com precisão o peso e a relevância estatística dos termos mais importantes das reuniões.
+            <br><em>Critérios de Aceite:</em> O cálculo deve desconsiderar termos genéricos e pontuar palavras de alto valor contextual. O output deve alimentar a tabela relacional associada à ID da reunião correspondente.
+        </li>
+    </ul>
+
+    <h3>Épico 2: Motores de Extração de Insights</h3>
+    <ul>
+        <li><strong>US03:</strong> Como Analista de CS, quero que o motor analítico identifique frases textuais que indiquem dores agudas ou menções explícitas a concorrentes, para que eu possa executar planos proativos e urgentes de retenção.
+            <br><em>Critérios de Aceite:</em> Mapear termos específicos como "Senior", "sofrendo muito com a folha" e rotular o status da call como Misto ou Negativo.
+        </li>
+        <li><strong>US04:</strong> Como Vendedor Key Account, quero que o sistema detecte gatilhos implícitos de upsell mapeando quais soluções do portfólio TOTVS (Protheus, RM, Fluig) foram citadas na conversa, para direcionar minha estratégia de cross-sell.
+            <br><em>Critérios de Aceite:</em> Cruzar o nome das soluções encontradas com a base de dados de contratos atuais para marcar o insight como "Nova Oportunidade".
+        </li>
+    </ul>
+
+    <h1>VI. Roteiro do Vídeo Pitch</h1>
+    <ol>
+        <li><strong>[0:00 - 1:00] O Problema:</strong> Introdução do ruído comercial. Bilhões de insights valiosos de dores de clientes e concorrência somem diariamente em textos brutos de gravações de chamadas comerciais na TOTVS.</li>
+        <li><strong>[1:00 - 2:30] A Solução (TOTVS InsightMeet):</strong> Explicação do pipeline que recebe os textos brutos, higieniza os dados e extrai termos de alto impacto comercial aplicando NLP e TF-IDF.</li>
+        <li><strong>[2:30 - 4:00] Caso Prático de Sucesso:</strong> Simulação técnica baseada no edital: cliente de Protheus menciona atrito no RH e cotação com a Senior. A plataforma captura a dor de R$ 50 mil e aciona imediatamente o comercial para oferta do TOTVS RM.</li>
+        <li><strong>[4:00 - 5:00] Arquitetura e Fechamento:</strong> Como o desenho estruturado em Java (DDD) e tabelas relacionais Oracle fornecem robustez corporativa para escalar o produto internamente na TOTVS.</li>
+    </ol>
+</body>
+</html>
+"""
+
+output_pdf_v2 = "Challenge_2026_Entrega_Agile_Methodology_v2.pdf"
+HTML(string=html_content_v2).write_pdf(output_pdf_v2)
+print(f"PDF v2 criado: {output_pdf_v2}")
